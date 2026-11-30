@@ -267,6 +267,29 @@ html[lang="ur"] .social a{font-size:17px;line-height:1.9}
 @media (min-width:900px){
   html[lang="ur"] .pname{min-height:0;font-size:clamp(26px,2.3vw,32px)}
 }
+
+/* mobile menu */
+.burger{display:none;flex:none;width:44px;height:44px;align-items:center;justify-content:center;border:2px solid var(--ink);border-radius:4px;background:transparent;color:var(--ink);cursor:pointer;padding:0}
+.burger svg{width:24px;height:24px}
+.burger .b-close{display:none}
+.burger[aria-expanded="true"] .b-open{display:none}
+.burger[aria-expanded="true"] .b-close{display:inline}
+.nav-contact{display:none}
+@media (max-width:639px){
+  .top-in{flex-wrap:nowrap;gap:12px}
+  .top-act{gap:8px}
+  .top-act .btn-outline{display:none}
+  .burger{display:inline-flex}
+  .nav{display:none;position:absolute;top:100%;left:0;right:0;order:0;width:auto;margin:0;padding:4px var(--pad) 16px;flex-direction:column;gap:0;overflow:visible;background:var(--paper);border-bottom:1px solid var(--hair);-webkit-mask-image:none;mask-image:none}
+  html[dir=rtl] .nav{-webkit-mask-image:none;mask-image:none}
+  .top.open .nav{display:flex;animation:navin .22s cubic-bezier(.16,1,.3,1)}
+  .nav a{padding:14px 0;font-size:19px;font-weight:600;border-bottom:1px solid var(--hair)}
+  .nav a:hover{text-decoration:none}
+  .nav .nav-contact{display:block;border-bottom:0;color:var(--aanch-red)}
+  html[lang="ur"] .nav a{font-size:21px;padding:10px 0}
+}
+@keyframes navin{from{opacity:0;transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.top.open .nav{animation:none}}
 </style>
 </head>
 <body>
@@ -295,15 +318,17 @@ html[lang="ur"] .social a{font-size:17px;line-height:1.9}
 <header class="top">
   <div class="wrap top-in">
     <a class="brand" href="#top" data-attr="aria-label" data-en="Aanch Foods, home" data-ur="آنچ فوڈز، ہوم" aria-label="Aanch Foods, home"><img src="assets/logo.webp" width="420" height="238" alt="Aanch"></a>
-    <nav class="nav" aria-label="Main">
+    <nav class="nav" id="site-nav" aria-label="Main">
       <a href="#masalay"><span data-l="en">Recipe mixes</span><span data-l="ur">مصالحہ جات</span></a>
       <a href="#staples"><span data-l="en">Everyday staples</span><span data-l="ur">روزمرہ اشیاء</span></a>
       <a href="#promise"><span data-l="en">Our promise</span><span data-l="ur">ہمارا وعدہ</span></a>
       <a href="#wholesale"><span data-l="en">Wholesale</span><span data-l="ur">ہول سیل</span></a>
+      <a class="nav-contact" href="#contact"><span data-l="en">Contact us</span><span data-l="ur">رابطہ کریں</span></a>
     </nav>
     <div class="top-act">
       <a class="btn btn-outline btn-sm" href="#contact"><span data-l="en">Contact us</span><span data-l="ur">رابطہ کریں</span></a>
       <button type="button" class="btn btn-sm tg" id="lang-toggle" data-attr="aria-label" data-en="Read this page in Urdu" data-ur="انگریزی میں پڑھیں" aria-label="Read this page in Urdu"><span data-l="en" lang="ur">اردو</span><span data-l="ur" lang="en">English</span></button>
+      <button type="button" class="burger" id="menu-btn" aria-expanded="false" aria-controls="site-nav" data-attr="aria-label" data-en="Menu" data-ur="مینو" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path class="b-open" d="M4 7h16M4 12h16M4 17h16"/><path class="b-close" d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
   </div>
 </header>
@@ -541,6 +566,15 @@ const META = {
     if (ld && ld.textContent) { try { var o = JSON.parse(ld.textContent); o.inLanguage = l; ld.textContent = JSON.stringify(o); } catch (e) {} }
   }
 
+
+  var top = document.querySelector(".top"), mb = document.getElementById("menu-btn");
+  function setMenu(open) { top.classList.toggle("open", open); mb.setAttribute("aria-expanded", open ? "true" : "false"); }
+  if (mb) {
+    mb.addEventListener("click", function () { setMenu(!top.classList.contains("open")); });
+    document.querySelectorAll("#site-nav a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && top.classList.contains("open")) { setMenu(false); mb.focus(); } });
+    window.matchMedia("(min-width:640px)").addEventListener("change", function (e) { if (e.matches) setMenu(false); });
+  }
   document.querySelectorAll("[data-tel]").forEach(function (a) { a.href = "tel:+" + digits(CONFIG.phone); });
   document.querySelectorAll("[data-mail]").forEach(function (a) { a.href = "mailto:" + CONFIG.email; });
   document.querySelectorAll("[data-maps]").forEach(function (a) { a.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.mapsQuery); });
