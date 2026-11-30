@@ -85,36 +85,30 @@ ul{padding:0;list-style:none}
 .nav a:hover{text-decoration:underline;text-decoration-color:var(--aanch-red);text-decoration-thickness:2px;text-underline-offset:6px}
 .top-act{display:flex;gap:10px;margin-inline-start:auto;align-items:center}
 
-/* hero: pack-anatomy hero with a masala picker */
+/* hero: copy plus an auto-running pack deck */
 .hero{background:var(--aanch-red);color:#fff;overflow:hidden}
 .hero-grid{display:flex;flex-direction:column}
-.hero-media{order:0;position:relative;display:flex;flex-direction:column}
-.hero-copy{order:1;padding:60px var(--pad) 0}
-.hero-pick{order:2;padding:22px 0 30px}
+.hero-copy{padding:44px var(--pad) 0}
 .hero h1{font-size:clamp(40px,11vw,56px);line-height:1.02;font-weight:800;font-stretch:100%;letter-spacing:-.01em}
 .hero h1>span{display:block}
 .hero-sub{font-size:19px;line-height:1.5;max-width:34ch;margin-top:16px}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.hm-photo{position:relative;aspect-ratio:4/3;overflow:hidden;background:#2B1410;animation:heroPhoto .8s cubic-bezier(.16,1,.3,1) backwards}
-.hm-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s ease-out}
-.hm-photo img.on{opacity:1}
-.hm-label{background:var(--bg);color:var(--fg);min-height:68px;padding:8px var(--pad);padding-inline-end:170px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;transition:background-color .35s,color .35s}
-.hm-name{font-weight:800;font-stretch:75%;font-size:26px;line-height:1.05;text-transform:uppercase;letter-spacing:.005em}
-.hm-size{font-weight:600;font-size:15px;line-height:1.3}
-.hm-sach{position:absolute;z-index:2;inset-inline-end:18px;bottom:-56px;width:132px;height:182px;transform:rotate(var(--rot,-5deg));animation:heroSach .9s cubic-bezier(.16,1,.3,1) .1s backwards}
-.hm-sach img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .35s ease-out}
-.hm-sach img.on{opacity:1}
-html[dir="rtl"]{--rot:5deg}
-@keyframes heroPhoto{from{transform:scale(1.07)}}
-@keyframes heroSach{from{transform:translateY(44px) rotate(0)}}
-.pick{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding-inline:var(--pad);scroll-padding-inline:var(--pad)}
-.pick::-webkit-scrollbar{display:none}
-.chip{flex:none;scroll-snap-align:start;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 14px 6px 10px;border:2px solid rgba(255,255,255,.6);border-radius:4px;background:transparent;color:#fff;font:600 15px/1.2 var(--sans);cursor:pointer;transition:background-color .15s,color .15s,border-color .15s}
-.chip i{flex:none;width:22px;height:22px;border-radius:2px;background:var(--bg);border:2px solid #fff}
-.chip:hover{border-color:#fff}
-.chip[aria-pressed="true"]{background:#fff;color:var(--aanch-red);border-color:#fff}
-.chip[aria-pressed="true"] i{border-color:var(--ink)}
-@media (prefers-reduced-motion:reduce){.hm-photo,.hm-sach{animation:none}.hm-photo img,.hm-sach img,.hm-label{transition:none}html{scroll-behavior:auto}}
+.deck{--ph:260px;--d:1;position:relative;height:380px;margin-top:8px;overflow:hidden;display:flex;flex-direction:column;align-items:center}
+html[dir="rtl"] .deck{--d:-1}
+.deck-stage{position:relative;flex:1;width:100%}
+.deck-disc{position:absolute;left:50%;top:50%;height:min(92%,100vw - 40px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:var(--bg);border:3px solid #fff;transition:background-color .6s ease-out}
+.dk{position:absolute;left:50%;top:50%;height:var(--ph);width:auto;max-width:none;margin:0;transform-origin:50% 90%;will-change:transform,opacity;transition:transform .7s cubic-bezier(.16,1,.3,1),opacity .7s cubic-bezier(.16,1,.3,1),filter .7s cubic-bezier(.16,1,.3,1)}
+.dk{translate:-50% -50%}
+.dk.pos0{z-index:3;transform:none;opacity:1;filter:brightness(1)}
+.dk.pos1{z-index:2;transform:translateX(calc(var(--d)*34%)) scale(.84) rotate(calc(var(--d)*8deg));opacity:1;filter:brightness(.72)}
+.dk.pos2{z-index:1;transform:translateX(calc(var(--d)*-34%)) scale(.76) rotate(calc(var(--d)*-8deg));opacity:1;filter:brightness(.6)}
+.dk.pos3{z-index:0;transform:translateX(0) scale(.7);opacity:0;filter:brightness(.5)}
+.dk.out{z-index:4;transform:translateX(calc(var(--d)*-120%)) translateY(-8%) rotate(calc(var(--d)*-22deg));opacity:0}
+.dk.nt{transition:none}
+.deck-cap{position:relative;z-index:5;min-height:48px;padding-bottom:10px;font-weight:800;font-stretch:75%;font-size:26px;line-height:1.1;text-transform:uppercase;letter-spacing:.005em;text-align:center;transition:opacity .25s ease-out}
+.deck-cap.fade{opacity:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dk{transition:none}.dk.pos1{transform:translateX(calc(var(--d)*34%)) scale(.84)}.dk.pos2{transform:translateX(calc(var(--d)*-34%)) scale(.76)}.dk.pos3{display:none}.deck-disc,.deck-cap{transition:none}}
 
 .stripe{display:flex;height:8px}
 .stripe i{flex:1;background:var(--bg)}
@@ -150,6 +144,7 @@ section{scroll-margin-top:110px}
 .p-tandoori{--bg:#A8202A;--fg:#fff}
 .p-pulao{--bg:#1F5A5E;--fg:#fff}
 .p-salan{--bg:#EBA322;--fg:var(--ink)}
+.p-pepper{--bg:var(--chili);--fg:#fff}
 .p-chaat{--bg:#E5672E;--fg:var(--ink)}
 
 /* range rows */
@@ -235,19 +230,12 @@ footer{padding-bottom:76px}
   footer{padding-bottom:0}
 }
 @media (min-width:900px){
-  .hero-grid{display:grid;grid-template-columns:1.12fr .88fr;grid-template-rows:1fr auto;min-height:520px}
-  .hero-copy{grid-column:1;grid-row:1;align-self:end;order:0;padding-block:28px 0;padding-inline-start:max(var(--pad),calc((100vw - var(--max)) / 2 + var(--pad)));padding-inline-end:116px}
-  .hero-pick{grid-column:1;grid-row:2;order:0;padding-block:18px 28px;padding-inline-start:max(var(--pad),calc((100vw - var(--max)) / 2 + var(--pad)));padding-inline-end:116px}
-  .pick{display:grid;grid-template-columns:repeat(4,max-content);overflow:visible;padding-inline:0;gap:8px}
-  .hero-media{grid-column:2;grid-row:1/3;order:0}
-  .hm-photo{aspect-ratio:auto;flex:1}
-  .hm-label{min-height:64px;padding-inline:28px;padding-block:8px;flex-direction:row;align-items:center;justify-content:space-between;gap:16px}
-  .hm-name{font-size:32px}
-  .hm-size{font-size:16px}
-  .hm-sach{inset-inline-end:auto;inset-inline-start:-100px;bottom:80px;width:198px;height:272px}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;min-height:560px}
+  .hero-copy{padding-block:40px;padding-inline-start:max(var(--pad),calc((100vw - var(--max)) / 2 + var(--pad)));padding-inline-end:48px}
+  .deck{--ph:360px;height:560px;margin:0}
   .hero h1{font-size:clamp(44px,5.6vw,84px);line-height:.98}
   .hero-sub{font-size:19px;margin-top:16px}
-  .hero-cta{margin-top:20px}
+  .hero-cta{margin-top:24px}
 }
 @media (max-width:899px){
   .row-img{order:-1}
@@ -266,10 +254,8 @@ html[lang="en"] [data-l="ur"],html[lang="ur"] [data-l="en"]{display:none!importa
 html[lang="ur"] body{font-family:var(--urdu);font-size:18px;line-height:2.05;letter-spacing:0}
 html[lang="ur"] h1,html[lang="ur"] h2,html[lang="ur"] h3{font-family:var(--urdu);font-weight:700;line-height:1.85;letter-spacing:0;padding-block:.08em}
 html[lang="ur"] .hero h1{font-size:clamp(36px,10vw,46px);line-height:1.8;letter-spacing:0;margin-top:0}
-html[lang="ur"] .hm-name{font-family:var(--urdu);font-weight:700;font-stretch:100%;text-transform:none;font-size:24px;line-height:1.9;letter-spacing:0}
-html[lang="ur"] .hm-size{font-family:var(--urdu);font-size:15px;font-weight:500;line-height:1.9}
-html[lang="ur"] .chip{font-family:var(--urdu);font-size:16px;font-weight:600;line-height:1.9;padding-block:2px}
-@media (min-width:900px){html[lang="ur"] .hero h1{font-size:clamp(40px,3.9vw,56px);line-height:1.7}html[lang="ur"] .hero-sub{font-size:18px;line-height:2}html[lang="ur"] .hm-name{font-size:30px}html[lang="ur"] .hero-copy{padding-block-start:20px}}
+html[lang="ur"] .deck-cap{font-family:var(--urdu);font-weight:700;font-stretch:100%;text-transform:none;font-size:28px;line-height:1.9;letter-spacing:0}
+@media (min-width:900px){html[lang="ur"] .hero h1{font-size:clamp(40px,3.9vw,56px);line-height:1.7}html[lang="ur"] .hero-sub{font-size:18px;line-height:2}}
 html[lang="ur"] .hero-sub{font-size:20px;line-height:2.1;max-width:40ch}
 html[lang="ur"] .sec h2,html[lang="ur"] .shelf-head h2{font-size:clamp(28px,4.4vw,40px)}
 html[lang="ur"] .row h3{font-size:clamp(26px,3.6vw,34px)}
@@ -353,13 +339,9 @@ html[lang="ur"] .social a{font-size:17px;line-height:1.9}
         <a class="btn btn-line" href="#contact"><span data-l="en">Contact us</span><span data-l="ur">رابطہ کریں</span></a>
       </div>
     </div>
-    <div class="hero-pick">
-      <div class="pick" id="pick" role="group" data-attr="aria-label" data-en="Choose a masala" data-ur="مصالحہ منتخب کریں" aria-label="Choose a masala"><button type="button" class="chip p-biryani" data-k="biryani" data-en="Bombay Biryani" data-ur="بمبئی بریانی مصالحہ" aria-pressed="true" tabindex="0"><i aria-hidden="true"></i><span data-l="en">Biryani</span><span data-l="ur">بمبئی بریانی</span></button><button type="button" class="chip p-achar" data-k="achar" data-en="Achar Gosht" data-ur="اچار گوشت مصالحہ" aria-pressed="false" tabindex="-1"><i aria-hidden="true"></i><span data-l="en">Achar Gosht</span><span data-l="ur">اچار گوشت</span></button><button type="button" class="chip p-qorma" data-k="qorma" data-en="Qorma" data-ur="قورمہ مصالحہ" aria-pressed="false" tabindex="-1"><i aria-hidden="true"></i><span data-l="en">Qorma</span><span data-l="ur">قورمہ</span></button><button type="button" class="chip p-karahi" data-k="karahi" data-en="Karahi Gosht" data-ur="کڑاہی گوشت مصالحہ" aria-pressed="false" tabindex="-1"><i aria-hidden="true"></i><span data-l="en">Karahi</span><span data-l="ur">کڑاہی گوشت</span></button><button type="button" class="chip p-tandoori" data-k="tandoori" data-en="Tandoori" data-ur="تندوری مصالحہ" aria-pressed="false" tabindex="-1"><i aria-hidden="true"></i><span data-l="en">Tandoori</span><span data-l="ur">تندوری</span></button><button type="button" class="chip p-pulao" data-k="pulao" data-en="Special Pulao" data-ur="اسپیشل پلاؤ مصالحہ" aria-pressed="false" tabindex="-1"><i aria-hidden="true"></i><span data-l="en">Pulao</span><span data-l="ur">اسپیشل پلاؤ</span></button><button type="button" class="chip p-salan" data-k="salan" data-en="Salan" data-ur="سالن مصالحہ" aria-pressed="false" tabindex="-1"><i aria-hidden="true"></i><span data-l="en">Salan</span><span data-l="ur">سالن</span></button><button type="button" class="chip p-chaat" data-k="chaat" data-en="Chaat" data-ur="چاٹ مصالحہ" aria-pressed="false" tabindex="-1"><i aria-hidden="true"></i><span data-l="en">Chaat</span><span data-l="ur">چاٹ</span></button></div>
-    </div>
-    <div class="hero-media">
-      <div class="hm-photo" id="hm-photo" aria-hidden="true"><img src="assets/hero-biryani.webp" width="826" height="348" alt="" class="on" fetchpriority="high"><img src="assets/hero-achar.webp" width="826" height="348" alt="" data-src="assets/hero-achar.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="assets/hero-qorma.webp" width="826" height="348" alt="" data-src="assets/hero-qorma.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="assets/hero-karahi.webp" width="826" height="348" alt="" data-src="assets/hero-karahi.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="assets/hero-tandoori.webp" width="826" height="348" alt="" data-src="assets/hero-tandoori.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="assets/hero-pulao.webp" width="826" height="348" alt="" data-src="assets/hero-pulao.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="assets/hero-salan.webp" width="826" height="348" alt="" data-src="assets/hero-salan.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="assets/hero-chaat.webp" width="826" height="348" alt="" data-src="assets/hero-chaat.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="></div>
-      <div class="hm-label p-biryani" id="hm-label" aria-live="polite"><span class="hm-name"><span data-l="en">Bombay Biryani</span><span data-l="ur">بمبئی بریانی مصالحہ</span></span><span class="hm-size"><span data-l="en">22 g sachet, 50 g pack</span><span data-l="ur">22 گرام ساشے، 50 گرام پیک</span></span></div>
-      <div class="hm-sach" id="hm-sach" aria-hidden="true"><img width="320" height="440" alt="" src="assets/pk-biryani.webp" class="on"><img width="320" height="440" alt="" data-src="assets/pk-achar.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img width="320" height="440" alt="" data-src="assets/pk-qorma.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img width="320" height="440" alt="" data-src="assets/pk-karahi.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img width="320" height="440" alt="" data-src="assets/pk-tandoori.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img width="320" height="440" alt="" data-src="assets/pk-pulao.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img width="320" height="440" alt="" data-src="assets/pk-salan.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img width="320" height="440" alt="" data-src="assets/pk-chaat.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="></div>
+    <div class="deck p-biryani" id="deck" role="group" data-attr="aria-label" data-en="Aanch packs" data-ur="آنچ کے پیک" aria-label="Aanch packs">
+      <div class="deck-stage" aria-hidden="true"><div class="deck-disc"></div><img class="dk pos0" src="assets/pk-biryani.webp" width="320" height="445" alt="" data-en="Bombay Biryani" data-ur="بمبئی بریانی مصالحہ" data-c="p-biryani"><img class="dk pos1" src="assets/pk-achar.webp" width="320" height="445" alt="" data-en="Achar Gosht" data-ur="اچار گوشت مصالحہ" data-c="p-achar"><img class="dk pos2" src="assets/pk-qorma.webp" width="320" height="445" alt="" data-en="Qorma" data-ur="قورمہ مصالحہ" data-c="p-qorma"><img class="dk pos3" data-src="assets/pk-karahi.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="320" height="445" alt="" data-en="Karahi Gosht" data-ur="کڑاہی گوشت مصالحہ" data-c="p-karahi"><img class="dk pos3" data-src="assets/pk-tandoori.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="320" height="445" alt="" data-en="Tandoori" data-ur="تندوری مصالحہ" data-c="p-tandoori"><img class="dk pos3" data-src="assets/pk-pulao.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="320" height="445" alt="" data-en="Special Pulao" data-ur="اسپیشل پلاؤ مصالحہ" data-c="p-pulao"><img class="dk pos3" data-src="assets/pk-salan.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="320" height="445" alt="" data-en="Salan" data-ur="سالن مصالحہ" data-c="p-salan"><img class="dk pos3" data-src="assets/pk-chaat.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="320" height="445" alt="" data-en="Chaat" data-ur="چاٹ مصالحہ" data-c="p-chaat"><img class="dk pos3" data-src="assets/pk-blackpepper.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="420" height="622" alt="" data-en="Kali Mirch" data-ur="کالی مرچ" data-c=""></div>
+      <div class="deck-cap" aria-live="off" aria-hidden="true"><span data-l="en">Bombay Biryani</span><span data-l="ur">بمبئی بریانی مصالحہ</span></div>
     </div>
   </div>
   <div class="stripe" aria-hidden="true"><i class="p-biryani"></i><i class="p-achar"></i><i class="p-qorma"></i><i class="p-karahi"></i><i class="p-tandoori"></i><i class="p-pulao"></i><i class="p-salan"></i><i class="p-chaat"></i></div>
@@ -612,44 +594,39 @@ const META = {
 })();
 </script>
 <script>
-/* Hero masala picker: changes only on user action (no auto-advance). */
+/* Hero pack deck: auto-advances, pauses on hover, off-screen and hidden tab. Stage is decorative. */
 (function () {
-  var pick = document.getElementById("pick"); if (!pick) return;
-  var chips = [].slice.call(pick.querySelectorAll(".chip"));
-  var photos = [].slice.call(document.querySelectorAll("#hm-photo img"));
-  var sach = [].slice.call(document.querySelectorAll("#hm-sach img"));
-  var label = document.getElementById("hm-label");
-  var names = label.querySelectorAll(".hm-name span");
-  function select(i, focus) {
-    chips.forEach(function (c, j) {
-      var on = i === j;
-      c.setAttribute("aria-pressed", on ? "true" : "false"); c.tabIndex = on ? 0 : -1;
-    });
-    [photos, sach].forEach(function (list) {
-      list.forEach(function (im, j) {
-        if (j === i && im.dataset.src) { im.src = im.dataset.src; delete im.dataset.src; }
-        im.classList.toggle("on", j === i);
-      });
-    });
-    var c = chips[i];
-    label.className = "hm-label p-" + c.dataset.k;
-    names[0].textContent = c.dataset.en; names[1].textContent = c.dataset.ur;
-    if (focus) c.focus();
+  var deck = document.getElementById("deck"); if (!deck) return;
+  var packs = [].slice.call(deck.querySelectorAll(".dk")), cap = deck.querySelector(".deck-cap");
+  var capEn = cap.children[0], capUr = cap.children[1];
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var order = packs.slice(), paused = false, visible = true, timer = null, busy = false;
+  function color(p) { return p.dataset.c || ""; }
+  function layout() {
+    order.forEach(function (p, i) { p.className = "dk pos" + Math.min(i, 3) + (p.classList.contains("nt") ? " nt" : ""); });
+    deck.className = "deck " + (color(order[0]) || "p-pepper");
   }
-  chips.forEach(function (c, i) { c.addEventListener("click", function () { select(i); }); });
-  pick.addEventListener("keydown", function (e) {
-    var cur = chips.indexOf(document.activeElement); if (cur < 0) return;
-    var rtl = document.documentElement.dir === "rtl", n = chips.length, next = null;
-    if (e.key === "ArrowRight" || e.key === "ArrowDown") next = (cur + (rtl && e.key === "ArrowRight" ? -1 : 1) + n) % n;
-    else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = (cur + (rtl && e.key === "ArrowLeft" ? 1 : -1) + n) % n;
-    else if (e.key === "Home") next = 0; else if (e.key === "End") next = n - 1;
-    if (next === null) return;
-    e.preventDefault(); select(next, true);
-    chips[next].scrollIntoView({ block: "nearest", inline: "nearest" });
-  });
-  // after load, fetch the other photos and sachets so swaps are instant
-  function preload() { [photos, sach].forEach(function (list) { list.forEach(function (im) { if (im.dataset.src) { im.src = im.dataset.src; delete im.dataset.src; } }); }); }
-  window.addEventListener("load", function () { (window.requestIdleCallback || function (f) { setTimeout(f, 400); })(preload); });
+  function load() { packs.forEach(function (p) { if (p.dataset.src) { p.src = p.dataset.src; delete p.dataset.src; } }); }
+  function caption() { capEn.textContent = order[0].dataset.en; capUr.textContent = order[0].dataset.ur; }
+  function step() {
+    if (busy) return; busy = true;
+    var front = order.shift(); order.push(front);
+    front.className = "dk out";
+    order.slice(0, -1).forEach(function (p, i) { p.className = "dk pos" + Math.min(i, 3); });
+    deck.className = "deck " + (color(order[0]) || "p-pepper");
+    cap.classList.add("fade");
+    setTimeout(function () { caption(); cap.classList.remove("fade"); }, 260);
+    setTimeout(function () {
+      front.className = "dk nt pos3"; void front.offsetWidth; front.classList.remove("nt"); busy = false;
+    }, 720);
+  }
+  function tick() { if (!paused && visible && !document.hidden) step(); }
+  if (reduce) { order.forEach(function (p, i) { p.className = "dk pos" + Math.min(i, 3); }); deck.className = "deck p-biryani"; return; }
+  window.addEventListener("load", function () { (window.requestIdleCallback || function (f) { setTimeout(f, 300); })(load); });
+  timer = setInterval(tick, 2800);
+  deck.addEventListener("mouseenter", function () { paused = true; });
+  deck.addEventListener("mouseleave", function () { paused = false; });
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(deck);
 })();
 </script>
 </body>
