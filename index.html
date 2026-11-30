@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* Set the language before first paint: ?lang=, then saved choice, then browser language, else English. */
+(function(){var l="en";try{var q=new URLSearchParams(location.search).get("lang");if(q==="ur"||q==="en"){l=q;try{localStorage.setItem("aanch-lang",l)}catch(e){}}else{var s=null;try{s=localStorage.getItem("aanch-lang")}catch(e){}if(s==="ur"||s==="en")l=s;else if((navigator.language||"").toLowerCase().indexOf("ur")===0)l="ur"}}catch(e){}
+var h=document.documentElement;h.lang=l;h.dir=l==="ur"?"rtl":"ltr"})();
+</script>
+<title>Aanch Foods | Masalay, Spices &amp; Chakki Besan</title>
+<meta name="description" content="Aanch masalay, pure spices, iodized salt and stone-ground chakki besan and atta, by QK Brothers.">
+<meta name="theme-color" content="#B3182A">
+<link rel="icon" href="assets/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" href="assets/favicon.png" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aanch Foods | Masalay, Spices &amp; Chakki Besan">
+<meta property="og:description" content="Pure taste. Pure trust. Masalay, spices, besan and atta by Aanch.">
+<meta property="og:image" content="assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/* Self-hosted, subset variable fonts. Archivo: wdth 75-100, wght 400-800. Noto Nastaliq Urdu: wght 400-700, subset to the Urdu used on this page. */
+@font-face{font-family:"Archivo";src:url("assets/fonts/archivo.woff2") format("woff2");font-weight:400 800;font-stretch:75% 100%;font-style:normal;font-display:swap}
+@font-face{font-family:"Noto Nastaliq Urdu";src:url("assets/fonts/nastaliq.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+:root{
+  --aanch-red:#B3182A;
+  --chili:#7A0E1B;
+  --haldi:#F0B323;
+  --paper:#FFFFFF;
+  --ink:#2B1410;
+  --halal:#1E6B3A;
+  --hair:rgba(43,20,16,.16);
+  --sans:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --urdu:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Noto Naskh Arabic",Archivo,serif;
+  --pad:clamp(20px,5vw,64px);
+  --max:1280px;
+}
+*,*::before,*::after{box-sizing:border-box}
+::selection{background:var(--haldi);color:var(--chili)}
+.hero ::selection,.whole ::selection,footer ::selection{background:var(--haldi);color:var(--chili)}
+html{scrollbar-color:var(--aanch-red) #f4e9e4;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:#f4e9e4}::-webkit-scrollbar-thumb{background:var(--aanch-red);border-radius:0}
+body{caret-color:var(--aanch-red)}
+input,textarea{caret-color:var(--aanch-red);accent-color:var(--aanch-red)}
+html{scroll-behavior:smooth;scroll-padding-top:120px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;font-weight:400;font-stretch:100%;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+
+
+:focus-visible{outline:3px solid var(--haldi);outline-offset:2px;box-shadow:0 0 0 6px var(--ink);border-radius:2px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:#fff;padding:10px 16px;z-index:100;border-radius:4px;text-decoration:none}
+.skip:focus{top:12px}
+
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 22px;border-radius:4px;border:2px solid transparent;font:600 16px/1.2 var(--sans);text-decoration:none;cursor:pointer;transition:background-color .15s,color .15s}
+.btn svg{width:22px;height:22px;flex:none}
+.btn-wa{background:var(--halal);color:#fff;border-color:var(--halal)}
+.btn-wa:hover{background:#17562e;border-color:#17562e}
+.btn-red{background:var(--aanch-red);color:#fff;border-color:var(--aanch-red)}
+.btn-red:hover{background:var(--chili);border-color:var(--chili)}
+.btn-outline{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn-outline:hover{background:var(--ink);color:#fff}
+.btn-white{background:#fff;color:var(--aanch-red);border-color:#fff}
+.btn-white:hover{background:var(--haldi);border-color:var(--haldi);color:var(--chili)}
+.btn-line{background:transparent;color:#fff;border-color:#fff}
+.btn-line:hover{background:#fff;color:var(--aanch-red)}
+.btn-sm{min-height:42px;padding:8px 16px;font-size:15px}
+
+/* header */
+.top{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--hair)}
+.top-in{display:flex;align-items:center;gap:20px;min-height:64px;padding-block:8px;flex-wrap:wrap}
+.brand{display:block;flex:none;line-height:0}
+.brand img{height:44px;width:auto}
+.nav{display:flex;gap:4px;order:3;width:100%;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--pad) * -1);padding-inline:calc(var(--pad) - 10px)}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;padding:8px 10px;text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap}
+.nav a:hover{text-decoration:underline;text-decoration-color:var(--aanch-red);text-decoration-thickness:2px;text-underline-offset:6px}
+.top-act{display:flex;gap:10px;margin-inline-start:auto;align-items:center}
+
+/* hero */
+.hero{background:var(--aanch-red);color:#fff;overflow:hidden}
+.hero-in{display:grid;gap:32px;padding-block:clamp(36px,6vw,80px) 40px}
+.hero h1{font-size:clamp(34px,7.4vw,72px);line-height:1.02;font-weight:800;font-stretch:100%;letter-spacing:-.01em;margin-top:8px}
+.hero h1>span{display:block}
+.hero-sub{font-size:20px;line-height:1.5;max-width:34ch;margin-top:18px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.fan-wrap{align-self:center}
+.fan{position:relative;width:min(100%,640px);aspect-ratio:640/440;margin-inline:auto}
+.fan img{position:absolute;width:33%;height:auto;top:6%;transform:translateY(var(--y,0)) rotate(var(--r,0));transform-origin:50% 95%;animation:fan .5s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(var(--i) * 80ms)}
+.fan img:nth-child(1){left:1%;--r:-6deg;--y:7%;--i:0}
+.fan img:nth-child(2){left:33.5%;--r:0deg;--y:0%;--i:1}
+.fan img:nth-child(3){left:66%;--r:6deg;--y:7%;--i:2}
+@keyframes fan{from{transform:translateY(calc(var(--y,0px) + 36px)) rotate(0)}}
+@media (prefers-reduced-motion:reduce){.fan img{animation:none}html{scroll-behavior:auto}}
+
+.band{display:block;width:100%;height:48px}
+.band-chili{background:var(--chili)}
+.band-red{background:var(--aanch-red)}
+
+/* sections */
+section{scroll-margin-top:110px}
+.row:last-child{border-bottom:0;padding-bottom:0}
+@media (max-width:639px){.nav{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent);padding-inline-end:48px}html[dir=rtl] .nav{-webkit-mask-image:linear-gradient(270deg,#000 82%,transparent);mask-image:linear-gradient(270deg,#000 82%,transparent)}}
+
+.sec{padding-block:clamp(48px,8vw,104px)}
+.sec h2,.shelf-head h2{margin-bottom:0;margin-bottom:0;margin-bottom:0;font-size:clamp(30px,5vw,44px);line-height:1.1;font-weight:800;letter-spacing:-.01em}
+.lede{font-size:18px;max-width:60ch;margin-top:12px}
+
+/* shelf */
+.shelf-wrap{padding-top:clamp(48px,8vw,96px)}
+.shelf-head{padding-bottom:28px}
+.shelf-head .lede,.swipe{font-size:15px;margin-top:10px;color:#6a3f38}
+.shelf{display:flex;overflow-x:auto;scrollbar-color:var(--aanch-red) transparent;scroll-snap-type:x mandatory;scrollbar-width:thin;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.panel{flex:0 0 74vw;max-width:320px;scroll-snap-align:start;background:var(--bg);color:var(--fg);display:flex;flex-direction:column;text-decoration:none;position:relative}
+.panel:last-child{scroll-snap-align:end}
+.panel .ph{aspect-ratio:3/2;overflow:hidden;background:#000}
+.panel .ph img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.panel .tx{padding:22px 20px 24px;display:flex;flex-direction:column;flex:1}
+.pname{font-weight:800;font-stretch:75%;font-size:clamp(34px,10vw,44px);line-height:.98;text-transform:uppercase;letter-spacing:.005em}
+.psize{margin-top:auto;padding-top:18px;font-weight:600;font-size:17px}
+.pgo{margin-top:14px;min-height:44px;display:flex;align-items:center;padding:0 14px;border:2px solid currentColor;border-radius:4px;font-size:16px;font-weight:600}
+.panel:hover .pgo{background:var(--fg);color:var(--bg)}
+.panel:focus-visible{outline-offset:-6px;box-shadow:none;outline-color:var(--fg)}
+.p-biryani{--bg:#1E6B3A;--fg:#fff}
+.p-achar{--bg:#C2185B;--fg:#fff}
+.p-qorma{--bg:#7B2A7A;--fg:#fff}
+.p-karahi{--bg:#D63A40;--fg:#fff}
+.p-tandoori{--bg:#A8202A;--fg:#fff}
+.p-pulao{--bg:#1F5A5E;--fg:#fff}
+.p-salan{--bg:#EBA322;--fg:var(--ink)}
+.p-chaat{--bg:#E5672E;--fg:var(--ink)}
+
+/* range rows */
+.rows{border-top:1px solid var(--hair)}
+.row{display:grid;gap:28px;padding-block:clamp(32px,5vw,56px);border-bottom:1px solid var(--hair);align-items:center}
+.row-img{display:flex;justify-content:center;align-items:flex-end;gap:16px;min-height:220px}
+.row-img img{width:auto;max-height:340px;max-width:46%;object-fit:contain}
+.row-img.one img{max-width:60%}
+.row h3{font-size:clamp(26px,4vw,36px);line-height:1.1;font-weight:800;letter-spacing:-.01em}
+.row p{margin-top:10px;max-width:52ch}
+.follow{font-size:22px;font-weight:800;line-height:1.2}
+.social{margin-top:16px}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.items{margin-top:18px;border-top:1px solid var(--hair);max-width:520px}
+.items li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:4px 0;border-bottom:1px solid var(--hair);font-weight:500}
+.items li:last-child{border-bottom:0}
+.band-img{min-height:0;display:block}
+.band-img .band{height:96px}
+
+/* promise */
+.promise{background:var(--paper);border-top:1px solid var(--hair)}
+.plist{margin-top:28px;border-top:2px solid var(--haldi)}
+.plist li{padding:20px 0;border-bottom:2px solid var(--haldi)}
+.plist{max-width:78ch}
+.pen{display:flex;gap:12px;align-items:center;font-size:18px;line-height:1.5}
+.flame{width:20px;height:24px;flex:none;fill:var(--aanch-red)}
+.halal-note{margin-top:28px;color:var(--halal);font-weight:600;font-size:18px;display:flex;gap:10px;align-items:flex-start}
+.halal-note svg{width:24px;height:24px;flex:none;margin-top:2px}
+
+/* wholesale */
+.whole{background:var(--chili);color:#fff}
+.whole-in{display:grid;gap:36px}
+.whole h2{color:#fff}
+.whole .lede{color:#fff}
+.whole ul.sizes{margin-top:22px;border-top:1px solid rgba(255,255,255,.35)}
+.whole ul.sizes li{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.35);display:grid;grid-template-columns:6.5rem 1fr;gap:16px;align-items:baseline}
+.whole ul.sizes b{font-weight:700}
+.whole .btn{margin-top:26px}
+.whole .whole-ph{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.whole-ph img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.whole-ph figure{margin:0}
+.whole-ph figcaption{font-size:15px;margin-top:8px}
+
+/* contact */
+.contact-grid{display:grid;gap:36px;margin-top:8px;align-items:start}
+.dl{margin:0}
+.dl div{padding:16px 0;border-bottom:1px solid var(--hair)}
+.dl div:first-child{border-top:1px solid var(--hair)}
+.dl dt{font-size:15px;font-weight:600;color:#6a3f38}
+.dl dd{margin:2px 0 0;font-size:19px;font-weight:500}
+.dl a{text-underline-offset:4px}
+address{font-style:normal;font-size:19px;line-height:1.55}
+.social{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.social a{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding-block:6px;padding-inline:10px 14px;border:2px solid var(--ink);border-radius:4px;text-decoration:none;font-weight:600;font-size:16px}
+.social a:hover{background:var(--ink);color:#fff}
+.social svg{width:26px;height:26px;flex:none}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+
+/* footer */
+footer{background:var(--chili);color:#fff;text-align:center}
+.foot{padding-block:44px 48px}
+.foot img{margin-inline:auto;width:150px;height:auto}
+.foot p{margin-top:14px;font-size:16px}
+.foot .small{font-size:15px;opacity:.9}
+
+body{padding-bottom:0}
+footer{padding-bottom:76px}
+
+@media (min-width:640px){
+  .nav{order:0;width:auto;flex:1;margin:0;padding:0;overflow:visible}
+  .panel{flex-basis:44vw}
+}
+@media (min-width:900px){
+  .top-in{flex-wrap:nowrap}
+  .hero-in{grid-template-columns:1.05fr .95fr;align-items:center;gap:48px}
+  .shelf{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible;scroll-snap-type:none}
+  .panel{flex:none;max-width:none;min-height:0}
+  .pname{font-size:clamp(34px,3.4vw,50px);min-height:2em}
+  .swipe{display:none}
+  .row{grid-template-columns:1fr 1fr;gap:64px}
+  .row.flip .row-img{order:2}
+  .whole-in{grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+  .contact-grid{grid-template-columns:1.1fr .9fr;gap:64px}
+  footer{padding-bottom:0}
+}
+@media (min-width:1100px){
+  .hero-in{padding-block:clamp(48px,6vw,88px) 56px}
+}
+@media (max-width:899px){
+  .row-img{order:-1}
+  }
+
+
+/* ---- one language at a time: data-l="en" | "ur", keyed on <html lang> ---- */
+html[lang="en"] [data-l="ur"],html[lang="ur"] [data-l="en"]{display:none!important}
+.tg{background:var(--ink);color:#fff;border-color:var(--ink);min-width:48px;min-height:44px;padding:6px 14px;font-size:16px}
+.tg:hover{background:var(--aanch-red);border-color:var(--aanch-red)}
+.tg [lang="ur"]{font-family:var(--urdu);font-size:18px;line-height:1.7;font-weight:700}
+.tg [lang="en"]{font-family:var(--sans);font-weight:700}
+.top .btn-sm{min-height:44px}
+
+/* Urdu mode: a first-class layout, not a translation */
+html[lang="ur"] body{font-family:var(--urdu);font-size:18px;line-height:2.05;letter-spacing:0}
+html[lang="ur"] h1,html[lang="ur"] h2,html[lang="ur"] h3{font-family:var(--urdu);font-weight:700;line-height:1.85;letter-spacing:0;padding-block:.08em}
+html[lang="ur"] .hero h1{font-size:clamp(40px,11vw,80px);line-height:1.9;margin-top:0}
+html[lang="ur"] .hero-sub{font-size:20px;line-height:2.1;max-width:40ch}
+html[lang="ur"] .sec h2,html[lang="ur"] .shelf-head h2{font-size:clamp(28px,4.4vw,40px)}
+html[lang="ur"] .row h3{font-size:clamp(26px,3.6vw,34px)}
+html[lang="ur"] .lede{font-size:19px;line-height:2.1;max-width:62ch}
+html[lang="ur"] .row p{line-height:2.1;font-size:18px}
+html[lang="ur"] .btn{font-family:var(--urdu);font-weight:700;font-size:17px;line-height:1.9}
+html[lang="ur"] .btn-sm{font-size:16px}
+html[lang="ur"] .nav a{font-family:var(--urdu);font-size:16px;font-weight:500;line-height:1.9}
+html[lang="ur"] .pname{font-family:var(--urdu);font-weight:700;font-stretch:100%;text-transform:none;font-size:clamp(26px,7.2vw,30px);line-height:1.95;letter-spacing:0;min-height:0}
+html[lang="ur"] .psize{font-family:var(--urdu);font-size:17px;font-weight:500;line-height:1.9;padding-top:12px}
+html[lang="ur"] .swipe{font-size:16px;line-height:2}
+html[lang="ur"] .items li{font-size:19px;line-height:2;font-weight:500;padding:6px 0}
+html[lang="ur"] .pen{font-size:20px;line-height:2.15;align-items:flex-start}
+html[lang="ur"] .flame{margin-top:.9em}
+html[lang="ur"] .dl dt{font-size:16px;line-height:1.9}
+html[lang="ur"] .dl dd,html[lang="ur"] address{font-size:19px;line-height:2}
+html[lang="ur"] .follow{font-size:22px;line-height:1.9}
+html[lang="ur"] .halal-note{font-size:19px;line-height:2}
+html[lang="ur"] .whole ul.sizes li{grid-template-columns:7.5rem 1fr;align-items:start;line-height:2}
+html[lang="ur"] .whole-ph figcaption{font-size:16px;line-height:1.9}
+html[lang="ur"] .foot p{font-size:17px;line-height:2}
+html[lang="ur"] .skip{left:auto;right:12px}
+html[lang="ur"] .social a{font-size:17px;line-height:1.9}
+@media (min-width:900px){
+  html[lang="ur"] .pname{min-height:0;font-size:clamp(26px,2.3vw,32px)}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main"><span data-l="en">Skip to content</span><span data-l="ur">مواد پر جائیں</span></a>
+<!-- girih (8-point star) lattice pattern, used for the bands under the hero and in the footer -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="girih" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="translate(0 4)">
+      <g fill="none" stroke="#F0B323" stroke-width="1.4" stroke-linejoin="miter">
+        <!-- two overlapping squares make the 8-point star; tips touch the neighbouring stars -->
+        <rect x="6" y="6" width="28" height="28" transform="rotate(0 20 20)"/>
+        <rect x="6" y="6" width="28" height="28" transform="rotate(45 20 20)"/>
+        <!-- inner octagon -->
+        <polygon points="20,11.5 26,14 28.5,20 26,26 20,28.5 14,26 11.5,20 14,14" stroke-width="1"/>
+        <!-- small diamonds where four stars meet -->
+        <path d="M0 -5 L5 0 L0 5 L-5 0Z M40 -5 L45 0 L40 5 L35 0Z M0 35 L5 40 L0 45 L-5 40Z M40 35 L45 40 L40 45 L35 40Z" stroke-width="1"/>
+      </g>
+      <circle cx="20" cy="20" r="2.2" fill="#F0B323"/>
+    </pattern>
+  </defs>
+</svg>
+
+
+
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top" data-attr="aria-label" data-en="Aanch Foods, home" data-ur="آنچ فوڈز، ہوم" aria-label="Aanch Foods, home"><img src="assets/logo.webp" width="420" height="238" alt="Aanch"></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#masalay"><span data-l="en">Recipe mixes</span><span data-l="ur">مصالحہ جات</span></a>
+      <a href="#staples"><span data-l="en">Everyday staples</span><span data-l="ur">روزمرہ اشیاء</span></a>
+      <a href="#promise"><span data-l="en">Our promise</span><span data-l="ur">ہمارا وعدہ</span></a>
+      <a href="#wholesale"><span data-l="en">Wholesale</span><span data-l="ur">ہول سیل</span></a>
+      <a href="#contact"><span data-l="en">Contact</span><span data-l="ur">رابطہ</span></a>
+    </nav>
+    <div class="top-act">
+      <a class="btn btn-outline btn-sm" href="#contact"><span data-l="en">Contact us</span><span data-l="ur">رابطہ کریں</span></a>
+      <button type="button" class="btn btn-sm tg" id="lang-toggle" data-attr="aria-label" data-en="Read this page in Urdu" data-ur="انگریزی میں پڑھیں" aria-label="Read this page in Urdu"><span data-l="en" lang="ur">اردو</span><span data-l="ur" lang="en">English</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div id="top"></div>
+<section class="hero" aria-labelledby="h-hero">
+  <div class="wrap hero-in">
+    <div>
+      <h1 id="h-hero"><span data-l="en">Pure taste.<br>Pure trust.</span><span data-l="ur">خالص ذائقہ،<br>خالص اعتماد</span></h1>
+      <p class="hero-sub" data-l="en">Aanch is the heat every handi cooks on. Our masalay, spices, besan and atta are made for it.</p><p class="hero-sub" data-l="ur">آنچ وہ تپش ہے جس پر ہر ہانڈی پکتی ہے۔ ہمارے مصالحے، بیسن اور آٹا اسی کے لیے بنے ہیں۔</p>
+      <div class="hero-cta">
+        <a class="btn btn-white" href="#masalay"><span data-l="en">See our products</span><span data-l="ur">ہماری مصنوعات دیکھیں</span></a>
+        <a class="btn btn-line" href="#contact"><span data-l="en">Contact us</span><span data-l="ur">رابطہ کریں</span></a>
+      </div>
+    </div>
+    <div class="fan-wrap"><div class="fan" aria-hidden="true">
+      <img src="assets/pk-biryani.webp" width="320" height="438" alt="">
+      <img src="assets/pk-qorma.webp" width="320" height="438" alt="">
+      <img src="assets/pk-salan.webp" width="320" height="438" alt="">
+    </div></div>
+  </div>
+  <svg class="band band-chili" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#girih)"/></svg>
+</section>
+
+<section id="masalay" class="shelf-wrap" aria-labelledby="h-shelf">
+  <div class="wrap shelf-head">
+    <h2 id="h-shelf" data-l="en">Recipe mixes</h2><h2 id="h-shelf" data-l="ur">مصالحہ جات</h2>
+    <p class="lede" data-l="en">Ready masalay for everyday Pakistani cooking, from biryani to chaat. The recipe is printed on the back of every pack.</p><p class="lede" data-l="ur">روزمرہ پاکستانی کھانوں کے لیے تیار مصالحے، بریانی سے چاٹ تک۔ ہر پیک کی پشت پر ترکیب درج ہے۔</p>
+    <p class="swipe" data-l="en">Swipe for all eight</p><p class="swipe" data-l="ur">تمام آٹھ دیکھنے کے لیے سوائپ کریں</p>
+  </div>
+  <div class="shelf" role="list" tabindex="-1" id="shelf">
+    <div class="panel p-biryani" role="listitem">
+      <div class="ph"><img src="assets/food-biryani.webp" width="665" height="252" alt="Bombay Biryani Masala: biryani with chicken and potato" data-attr="alt" data-en="Bombay Biryani Masala: biryani with chicken and potato" data-ur="بمبئی بریانی، آنچ مصالحہ کا پیک" loading="lazy"></div>
+      <div class="tx"><div class="pname" data-l="en">Bombay Biryani</div><div class="pname" data-l="ur">بمبئی بریانی مصالحہ</div><div class="psize" data-l="en">22 g sachet, 50 g pack</div><div class="psize" data-l="ur">22 گرام ساشے، 50 گرام پیک</div></div>
+    </div>
+    <div class="panel p-achar" role="listitem">
+      <div class="ph"><img src="assets/food-achar.webp" width="665" height="252" alt="Achar Gosht Masala: mutton with stuffed green chillies" data-attr="alt" data-en="Achar Gosht Masala: mutton with stuffed green chillies" data-ur="اچار گوشت، آنچ مصالحہ کا پیک" loading="lazy"></div>
+      <div class="tx"><div class="pname" data-l="en">Achar Gosht</div><div class="pname" data-l="ur">اچار گوشت مصالحہ</div><div class="psize" data-l="en">22 g sachet, 50 g pack</div><div class="psize" data-l="ur">22 گرام ساشے، 50 گرام پیک</div></div>
+    </div>
+    <div class="panel p-qorma" role="listitem">
+      <div class="ph"><img src="assets/food-qorma.webp" width="665" height="252" alt="Qorma Masala: chicken qorma" data-attr="alt" data-en="Qorma Masala: chicken qorma" data-ur="قورمہ، آنچ مصالحہ کا پیک" loading="lazy"></div>
+      <div class="tx"><div class="pname" data-l="en">Qorma</div><div class="pname" data-l="ur">قورمہ مصالحہ</div><div class="psize" data-l="en">22 g sachet, 50 g pack</div><div class="psize" data-l="ur">22 گرام ساشے، 50 گرام پیک</div></div>
+    </div>
+    <div class="panel p-karahi" role="listitem">
+      <div class="ph"><img src="assets/food-karahi.webp" width="665" height="252" alt="Karahi Gosht Masala: mutton karahi with ginger" data-attr="alt" data-en="Karahi Gosht Masala: mutton karahi with ginger" data-ur="کڑاہی گوشت، آنچ مصالحہ کا پیک" loading="lazy"></div>
+      <div class="tx"><div class="pname" data-l="en">Karahi Gosht</div><div class="pname" data-l="ur">کڑاہی گوشت مصالحہ</div><div class="psize" data-l="en">22 g sachet, 50 g pack</div><div class="psize" data-l="ur">22 گرام ساشے، 50 گرام پیک</div></div>
+    </div>
+    <div class="panel p-tandoori" role="listitem">
+      <div class="ph"><img src="assets/food-tandoori.webp" width="665" height="252" alt="Tandoori Masala: tandoori chicken with lemon and onion" data-attr="alt" data-en="Tandoori Masala: tandoori chicken with lemon and onion" data-ur="تندوری، آنچ مصالحہ کا پیک" loading="lazy"></div>
+      <div class="tx"><div class="pname" data-l="en">Tandoori</div><div class="pname" data-l="ur">تندوری مصالحہ</div><div class="psize" data-l="en">22 g sachet, 50 g pack</div><div class="psize" data-l="ur">22 گرام ساشے، 50 گرام پیک</div></div>
+    </div>
+    <div class="panel p-pulao" role="listitem">
+      <div class="ph"><img src="assets/food-pulao.webp" width="665" height="252" alt="Special Pulao Masala: beef pulao" data-attr="alt" data-en="Special Pulao Masala: beef pulao" data-ur="اسپیشل پلاؤ، آنچ مصالحہ کا پیک" loading="lazy"></div>
+      <div class="tx"><div class="pname" data-l="en">Special Pulao</div><div class="pname" data-l="ur">اسپیشل پلاؤ مصالحہ</div><div class="psize" data-l="en">22 g sachet, 50 g pack</div><div class="psize" data-l="ur">22 گرام ساشے، 50 گرام پیک</div></div>
+    </div>
+    <div class="panel p-salan" role="listitem">
+      <div class="ph"><img src="assets/food-salan.webp" width="665" height="252" alt="Salan Masala: chicken salan" data-attr="alt" data-en="Salan Masala: chicken salan" data-ur="سالن، آنچ مصالحہ کا پیک" loading="lazy"></div>
+      <div class="tx"><div class="pname" data-l="en">Salan</div><div class="pname" data-l="ur">سالن مصالحہ</div><div class="psize" data-l="en">22 g sachet, 50 g pack</div><div class="psize" data-l="ur">22 گرام ساشے، 50 گرام پیک</div></div>
+    </div>
+    <div class="panel p-chaat" role="listitem">
+      <div class="ph"><img src="assets/food-chaat.webp" width="665" height="252" alt="Chaat Masala: chickpea chaat with pomegranate" data-attr="alt" data-en="Chaat Masala: chickpea chaat with pomegranate" data-ur="چاٹ، آنچ مصالحہ کا پیک" loading="lazy"></div>
+      <div class="tx"><div class="pname" data-l="en">Chaat</div><div class="pname" data-l="ur">چاٹ مصالحہ</div><div class="psize" data-l="en">22 g sachet, 50 g pack</div><div class="psize" data-l="ur">22 گرام ساشے، 50 گرام پیک</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="staples" class="sec" aria-labelledby="h-range">
+  <div class="wrap">
+    <h2 id="h-range" data-l="en">Everyday staples</h2><h2 id="h-range" data-l="ur">روزمرہ اشیاء</h2>
+    <div class="rows" style="margin-top:32px">
+      <article class="row" id="spices">
+        <div class="row-img one"><img src="assets/pk-blackpepper.webp" width="420" height="610" alt="Kali Mirch: whole black pepper, 100 g pack" data-attr="alt" data-en="Kali Mirch: whole black pepper, 100 g pack" data-ur="کالی مرچ، 100 گرام پیک" loading="lazy"></div>
+        <div>
+          <h3 data-l="en">Pure spices</h3><h3 data-l="ur">خالص مصالحے</h3>
+          <p data-l="en">Ground and packed on a modern plant, following hygiene rules.</p><p data-l="ur">جدید پلانٹ پر حفظانِ صحت کے اصولوں کے مطابق پیسے اور پیک کیے جاتے ہیں۔</p>
+          <ul class="items" data-l="en"><li>Lal Mirch powder</li><li>Kali Mirch</li><li>Haldi powder</li><li>Dhania powder</li></ul><ul class="items" data-l="ur"><li>لال مرچ پاؤڈر</li><li>کالی مرچ</li><li>ہلدی پاؤڈر</li><li>دھنیا پاؤڈر</li></ul>
+        </div>
+      </article>
+      <article class="row flip">
+        <div class="row-img"><img src="assets/pk-salt-white.webp" width="420" height="589" alt="Iodized White Salt, 800 g" data-attr="alt" data-en="Iodized White Salt, 800 g" data-ur="آیوڈین ملا سفید نمک، 800 گرام" loading="lazy"><img src="assets/pk-salt-pink.webp" width="420" height="594" alt="Iodized Pink Salt, 800 g" data-attr="alt" data-en="Iodized Pink Salt, 800 g" data-ur="آیوڈین ملا گلابی نمک، 800 گرام" loading="lazy"></div>
+        <div>
+          <h3 data-l="en">Iodized salt</h3><h3 data-l="ur">آیوڈین ملا نمک</h3>
+          <p data-l="en">White and pink, in 800 g packs.</p><p data-l="ur">سفید اور گلابی، 800 گرام پیک میں۔</p>
+          <ul class="items" data-l="en"><li>Iodized White Salt</li><li>Iodized Pink Salt</li></ul><ul class="items" data-l="ur"><li>آیوڈین ملا سفید نمک</li><li>آیوڈین ملا گلابی نمک</li></ul>
+        </div>
+      </article>
+      <article class="row" id="atta">
+        <div class="row-img one"><img src="assets/pk-besan.webp" width="460" height="667" alt="Gram Flour (besan), stone-ground" data-attr="alt" data-en="Gram Flour (besan), stone-ground" data-ur="بیسن کا پیک" loading="lazy"></div>
+        <div>
+          <h3 data-l="en">Chakki besan and atta</h3><h3 data-l="ur">چکی بیسن اور آٹا</h3>
+          <p data-l="en">Ground on a stone chakki, then machine-cleaned of stones and straw.</p><p data-l="ur">پتھر کی چکی پر پیسا جاتا ہے، پھر مشینوں سے پتھر اور تنکوں سے صاف کیا جاتا ہے۔</p>
+          <ul class="items" data-l="en"><li>Gram Flour (Besan)</li><li>Chakki Atta</li></ul><ul class="items" data-l="ur"><li>بیسن</li><li>چکی آٹا</li></ul>
+        </div>
+      </article>
+      <article class="row flip">
+        <div class="row-img band-img"><svg class="band band-red" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#girih)"/></svg></div>
+        <div>
+          <h3 data-l="en">Daal and rice</h3><h3 data-l="ur">دالیں اور چاول</h3>
+          <p data-l="en">Machine-cleaned and packed.</p><p data-l="ur">مشینوں سے صاف کر کے پیک کیے جاتے ہیں۔</p>
+          <ul class="items" data-l="en"><li>Daal</li><li>Chawal</li></ul><ul class="items" data-l="ur"><li>دالیں</li><li>چاول</li></ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="promise" class="sec promise" aria-labelledby="h-promise">
+  <div class="wrap">
+    <h2 id="h-promise" data-l="en">Our promise</h2><h2 id="h-promise" data-l="ur">ہمارا وعدہ</h2>
+    <ul class="plist" data-l="en"><li><p class="pen"><svg class="flame" viewBox="0 0 20 24" aria-hidden="true"><use href="#i-flame"/></svg><span>Every product is packed to today's standards.</span></p></li><li><p class="pen"><svg class="flame" viewBox="0 0 20 24" aria-hidden="true"><use href="#i-flame"/></svg><span>Masalay are made on a modern plant, following hygiene rules.</span></p></li><li><p class="pen"><svg class="flame" viewBox="0 0 20 24" aria-hidden="true"><use href="#i-flame"/></svg><span>Atta and besan are ground on a stone chakki, using traditional and modern methods together.</span></p></li><li><p class="pen"><svg class="flame" viewBox="0 0 20 24" aria-hidden="true"><use href="#i-flame"/></svg><span>Automatic machines clean out stones, straw and anything else that doesn't belong.</span></p></li><li><p class="pen"><svg class="flame" viewBox="0 0 20 24" aria-hidden="true"><use href="#i-flame"/></svg><span>Stock is made to order, so it reaches you fresh.</span></p></li><li><p class="pen"><svg class="flame" viewBox="0 0 20 24" aria-hidden="true"><use href="#i-flame"/></svg><span>Every product comes in retail packs and wholesale bags.</span></p></li></ul><ul class="plist" data-l="ur"><li><p class="pen"><svg class="flame" viewBox="0 0 20 24" aria-hidden="true"><use href="#i-flame"/></svg><span>ہمارا مقصد تمام فوڈ پروڈکٹس کو دورِ حاضر کے جدید تقاضوں کو پورا کرتے ہوئے پیک کر کے مارکیٹ میں فراہم کرنا ہے۔</span></p></li><li><p class="pen"><svg class="flame" viewBox="0 0 20 24" aria-hidden="true"><use href="#i-flame"/></svg><span>تمام مصالحہ جات جدید ترین پلانٹ پر حفظانِ صحت کے اصولوں کو مدِنظر رکھتے ہوئے تیار کیے جاتے ہیں۔</span></p></li><li><p class="pen"><svg class="flame" viewBox="0 0 20 24" aria-hidden="true"><use href="#i-flame"/></svg><span>چکی آٹا اور بیسن قدیم روایتی اور جدید طریقوں کو ملحوظِ خاطر رکھتے ہوئے پتھر کی چکی پر تیار کیے جاتے ہیں۔</span></p></li><li><p class="pen"><svg class="flame" viewBox="0 0 20 24" aria-hidden="true"><use href="#i-flame"/></svg><span>تمام چیزوں کو ہر قسم کے غیر ضروری اجزاء مثلاً پتھر اور تنکے وغیرہ سے آٹومیٹک مشینوں سے صاف کر کے پیک کیا جاتا ہے۔</span></p></li><li><p class="pen"><svg class="flame" viewBox="0 0 20 24" aria-hidden="true"><use href="#i-flame"/></svg><span>مال آپ کے آرڈر پر تیار کیا جاتا ہے تاکہ مال کی شیلف لائف، معیار اور تازہ پن برقرار رہے۔</span></p></li><li><p class="pen"><svg class="flame" viewBox="0 0 20 24" aria-hidden="true"><use href="#i-flame"/></svg><span>تمام اشیاء پیکنگ نیز ہول سیل بیگز میں بھی دستیاب ہیں۔</span></p></li></ul>
+    <p class="halal-note" data-l="en"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-7"/></svg><span>Every pack carries the Pakistan Halal Authority mark.</span></p><p class="halal-note" data-l="ur"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-7"/></svg><span>ہر پیک پر پاکستان حلال اتھارٹی کا نشان موجود ہے۔</span></p>
+  </div>
+</section>
+
+<section id="wholesale" class="sec whole" aria-labelledby="h-whole">
+  <div class="wrap whole-in">
+    <div>
+      <h2 id="h-whole" data-l="en">For shopkeepers and distributors</h2><h2 id="h-whole" data-l="ur">دکانداروں اور ڈسٹری بیوٹرز کے لیے</h2>
+      <p class="lede" data-l="en">Masalay, spices, besan and atta in bulk bags.</p><p class="lede" data-l="ur">مصالحے، بیسن اور آٹا ہول سیل بیگز میں۔</p>
+      <ul class="sizes" data-l="en"><li><b>5 kg tote</b><span>Lal mirch, darra mirch (crushed chilli), haldi, dhania, salan, chaat, biryani and pakora masala</span></li><li><b>10 kg bag</b><span>Spices</span></li><li><b>37 kg sack</b><span>Gram flour (besan)</span></li></ul><ul class="sizes" data-l="ur"><li><b>5 کلو ٹوٹ بیگ</b><span>لال مرچ، دڑا مرچ، ہلدی، دھنیا، سالن، چاٹ، بریانی اور پکوڑا مصالحہ</span></li><li><b>10 کلو بیگ</b><span>مصالحے</span></li><li><b>37 کلو بوری</b><span>بیسن</span></li></ul>
+      <a class="btn btn-line" href="#contact"><span data-l="en">Contact us about wholesale</span><span data-l="ur">ہول سیل کے لیے رابطہ کریں</span></a>
+    </div>
+    <div class="whole-ph">
+      <figure><img src="assets/photo-tote.webp" width="760" height="793" alt="Aanch 5 kg wholesale tote bag with the list of masalay and spices" data-attr="alt" data-en="Aanch 5 kg wholesale tote bag with the list of masalay and spices" data-ur="آنچ کا 5 کلو ہول سیل ٹوٹ بیگ" loading="lazy"><figcaption><span data-l="en">5 kg tote</span><span data-l="ur">5 کلو ٹوٹ بیگ</span></figcaption></figure>
+      <figure><img src="assets/photo-besan-sack.webp" width="560" height="750" alt="Aanch Gram Flour besan sack" data-attr="alt" data-en="Aanch Gram Flour besan sack" data-ur="آنچ بیسن کی بوری" loading="lazy"><figcaption><span data-l="en">Besan sack</span><span data-l="ur">بیسن کی بوری</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="sec" aria-labelledby="h-contact">
+  <div class="wrap">
+    <h2 id="h-contact" data-l="en">Contact</h2><h2 id="h-contact" data-l="ur">رابطہ</h2>
+    <div class="contact-grid">
+      <div>
+        <dl class="dl">
+          <div><dt><span data-l="en">Address</span><span data-l="ur">پتہ</span></dt><dd><address data-l="en">QK Brothers, Shop Number 212,<br>Near Atta Chakki, Dhok Syedan Road,<br>Rawalpindi Cantt, Pakistan</address><address data-l="ur">کیو کے برادرز، دکان نمبر 212،<br>نزد آٹا چکی، ڈھوک سیداں روڈ،<br>راولپنڈی کینٹ، پاکستان</address></dd></div>
+          <div><dt><span data-l="en">WhatsApp</span><span data-l="ur">واٹس ایپ</span></dt><dd><a class="ltr" data-wa="hello" data-text="whatsapp" href="#contact">+92 3XX XXXXXXX</a></dd></div>
+          <div><dt><span data-l="en">Phone</span><span data-l="ur">فون</span></dt><dd><a class="ltr" data-tel href="#contact" data-text="phone">+92 3XX XXXXXXX</a></dd></div>
+          <div><dt><span data-l="en">Email</span><span data-l="ur">ای میل</span></dt><dd><a class="ltr" data-mail href="#contact" data-text="email">info@aanchfoods.com</a></dd></div>
+        </dl>
+        <div class="actions">
+          <a class="btn btn-red" data-maps href="#contact" target="_blank" rel="noopener"><span data-l="en">Open in Google Maps</span><span data-l="ur">گوگل میپس پر دیکھیں</span></a>
+        </div>
+      </div>
+      <div>
+        <h3 class="follow"><span data-l="en">Follow @aanchfoods</span><span data-l="ur"><bdi dir="ltr">@aanchfoods</bdi> کو فالو کریں</span></h3>
+        <div class="social">
+          <a data-social="instagram" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg><span data-l="en">Follow on Instagram</span><span data-l="ur">انسٹاگرام پر فالو کریں</span></a>
+          <a data-social="facebook" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg><span data-l="en">Follow on Facebook</span><span data-l="ur">فیس بک پر فالو کریں</span></a>
+          <a data-social="tiktok" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><span data-l="en">Follow on TikTok</span><span data-l="ur">ٹک ٹاک پر فالو کریں</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <svg class="band band-red" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#girih)"/></svg>
+  <div class="wrap foot">
+    <img src="assets/logo.webp" width="420" height="238" alt="Aanch" loading="lazy">
+    <p data-l="en">Aanch is a brand of QK Brothers.</p><p data-l="ur">آنچ، کیو کے برادرز کا برانڈ ہے۔</p>
+    <p class="small" data-l="en">&copy; 2026 Aanch Foods</p><p class="small" data-l="ur">&copy; 2026 آنچ فوڈز</p>
+  </div>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-wa" viewBox="0 0 24 24">
+      <path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.2A9.5 9.5 0 1 0 12 2.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      <path fill="currentColor" transform="translate(6.6 6.4) scale(.45)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+    </symbol>
+    <symbol id="i-flame" viewBox="0 0 20 24">
+      <path d="M10 0c.6 4.2 5.6 7.2 5.6 12.2 0 1.8-.7 3.2-1.7 4.2.2-1.9-.5-3.3-1.7-4.5C11.6 14 10.4 15.800 10.200 17.800c-1.200-.8-1.800-2.200-1.800-3.600C6.400 15.400 6 17.200 6.800 19c-2.200-1.300-3.600-3.500-3.600-6.100C3.200 8.100 9.200 5.300 10 0zM10 24c-3.100 0-5.600-1.800-6.300-4.500 1.400 1.200 3.300 1.800 5.100 1.600 1.900-.2 3.100-1.200 3.600-2.700.9 1.400.8 3.300-.3 4.600-.5.600-1.300 1-2.100 1z"/>
+    </symbol>
+  </defs>
+</svg>
+
+
+
+
+<script type="application/ld+json" id="ld"></script>
+<script>
+/* ---------------------------------------------------------------
+   CONFIG: the only place to edit contact details.
+   Replace the placeholders below with the real numbers and email.
+   --------------------------------------------------------------- */
+const CONFIG = {
+  whatsapp: "+92 3XX XXXXXXX",          // WhatsApp number, with country code
+  phone:    "+92 3XX XXXXXXX",          // phone number shown and used for tap-to-call
+  email:    "info@aanchfoods.com",
+  facebook: "https://www.facebook.com/aanchfoods",
+  instagram:"https://www.instagram.com/aanchfoods",
+  tiktok:   "https://www.tiktok.com/@aanchfoods",
+  mapsQuery:"QK Brothers, Shop Number 212, Near Atta Chakki, Dhok Syedan Road, Rawalpindi Cantt, Pakistan",
+  message: {
+    en: "Assalam o Alaikum! I have a question about Aanch.",
+    ur: "السلام علیکم! مجھے آنچ کے بارے میں معلومات چاہییں۔"
+  }
+};
+
+const META = {
+  en: {
+    title: "Aanch Foods | Masalay, Spices & Chakki Besan",
+    desc: "Aanch masalay, pure spices, iodized salt and stone-ground chakki besan and atta, by QK Brothers."
+  },
+  ur: {
+    title: "آنچ فوڈز | مصالحہ جات، خالص مصالحے اور چکی بیسن",
+    desc: "آنچ کے مصالحہ جات، خالص مصالحے، آیوڈین ملا نمک اور پتھر کی چکی کا بیسن اور آٹا، کیو کے برادرز کی پیشکش۔"
+  }
+};
+
+(function () {
+  var root = document.documentElement;
+  var digits = function (s) { return String(s).replace(/\D/g, ""); };
+  var placeholder = /x/i.test(CONFIG.whatsapp);
+
+  function setLang(l, save) {
+    root.lang = l; root.dir = l === "ur" ? "rtl" : "ltr";
+    if (save) { try { localStorage.setItem("aanch-lang", l); } catch (e) {} }
+    document.title = META[l].title;
+    var d = document.querySelector('meta[name="description"]'); if (d) d.setAttribute("content", META[l].desc);
+    var ot = document.querySelector('meta[property="og:title"]'); if (ot) ot.setAttribute("content", META[l].title);
+    var od = document.querySelector('meta[property="og:description"]'); if (od) od.setAttribute("content", META[l].desc);
+    document.querySelectorAll("[data-attr]").forEach(function (el) {
+      el.setAttribute(el.getAttribute("data-attr"), el.getAttribute("data-" + l));
+    });
+    document.querySelectorAll("[data-wa]").forEach(function (a) {
+      if (placeholder) { a.href = "#contact"; a.removeAttribute("target"); return; } // placeholder number: no broken wa.me link
+      a.href = "https://wa.me/" + digits(CONFIG.whatsapp) + "?text=" + encodeURIComponent(CONFIG.message[l]);
+      a.target = "_blank"; a.rel = "noopener";
+    });
+    var ld = document.getElementById("ld");
+    if (ld && ld.textContent) { try { var o = JSON.parse(ld.textContent); o.inLanguage = l; ld.textContent = JSON.stringify(o); } catch (e) {} }
+  }
+
+  document.querySelectorAll("[data-tel]").forEach(function (a) { a.href = "tel:+" + digits(CONFIG.phone); });
+  document.querySelectorAll("[data-mail]").forEach(function (a) { a.href = "mailto:" + CONFIG.email; });
+  document.querySelectorAll("[data-maps]").forEach(function (a) { a.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.mapsQuery); });
+  document.querySelectorAll("[data-social]").forEach(function (a) { a.href = CONFIG[a.getAttribute("data-social")]; });
+  document.querySelectorAll("[data-text]").forEach(function (el) { el.textContent = CONFIG[el.getAttribute("data-text")]; });
+
+  var ld = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Aanch Foods",
+    "description": "Masalay, spices, iodized salt, chakki besan and atta by QK Brothers.",
+    "image": new URL("assets/og.jpg", location.href).href,
+    "email": CONFIG.email,
+    "address": { "@type": "PostalAddress", "streetAddress": "Shop Number 212, Near Atta Chakki, Dhok Syedan Road", "addressLocality": "Rawalpindi Cantt", "addressCountry": "PK" },
+    "sameAs": [CONFIG.facebook, CONFIG.instagram, CONFIG.tiktok]
+  };
+  if (!/x/i.test(CONFIG.phone)) { ld.telephone = CONFIG.phone; }
+  document.getElementById("ld").textContent = JSON.stringify(ld);
+
+  setLang(root.lang === "ur" ? "ur" : "en", false);
+  document.getElementById("lang-toggle").addEventListener("click", function () {
+    setLang(root.lang === "ur" ? "en" : "ur", true);
+  });
+})();
+</script>
+</body>
+</html>
